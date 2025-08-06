@@ -1,0 +1,16 @@
+{
+  "name": "rantilini-portfolio",
+  "version": "1.0.0",
+  "description": "Rantilini's Interactive Portfolio Website",
+  "main": "start.js",
+  "scripts": {
+    "start": "node start.js",
+    "build": "echo 'Static site - no build needed'"
+  },
+  "dependencies": {
+    "express": "^4.18.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

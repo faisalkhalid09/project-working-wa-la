@@ -1,0 +1,1646 @@
+/* Theme variables */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    --bg-clr: #f9fafb;
+    --text-clr: #333;
+    --accent-clr: #ff9900;
+    --svg-stroke: #000;
+    --icon-clr: #000;
+    --industry-clr: #555; /* subtle grey for industry tape */
+    --tag-bg: #e7e7e7;
+
+    background-color: var(--bg-clr);
+    color: var(--text-clr);
+}
+
+/* Dark theme when checkbox checked */
+body:has(#theme-toggle:checked) {
+    --bg-clr: #121212;
+    --text-clr: #f5f5f5;
+    --accent-clr: #ffcc00;
+    --svg-stroke: #f5f5f5;
+    --icon-clr: #f5f5f5;
+    --industry-clr: #bbbbbb; /* lighter grey for dark theme */
+    --tag-bg: #444;
+}
+
+/* Apply accent to links */
+a {
+    color: var(--text-clr);
+}
+
+/* Update discipline link colours */
+.discipline-link {
+    --fg: var(--text-clr);
+}
+
+/* Theme toggle button */
+.theme-toggle-label {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 1200;
+    color: var(--text-clr);
+    transition: color 0.3s ease;
+}
+
+body:has(#theme-toggle:checked) .theme-toggle-label {
+    color: var(--accent-clr);
+}
+
+
+header {
+    padding: 120px 40px 80px;
+    text-align: center;
+    position: relative;
+    background: linear-gradient(135deg, 
+        rgba(249, 250, 251, 0.95) 0%, 
+        rgba(255, 255, 255, 0.98) 50%, 
+        rgba(249, 250, 251, 0.95) 100%);
+    backdrop-filter: blur(20px);
+    overflow: hidden;
+}
+
+body:has(#theme-toggle:checked) header {
+    background: linear-gradient(135deg, 
+        rgba(18, 18, 18, 0.95) 0%, 
+        rgba(30, 30, 30, 0.98) 50%, 
+        rgba(18, 18, 18, 0.95) 100%);
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 153, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 204, 0, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+header h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, var(--text-clr) 0%, var(--accent-clr) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+header h1:hover {
+    transform: translateY(-2px);
+}
+
+header p {
+    font-size: 1.5rem;
+    font-weight: 500;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 20px 0 30px;
+    position: relative;
+    z-index: 2;
+}
+
+header p span {
+    display: inline;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--text-clr);
+}
+
+body:has(#theme-toggle:checked) header p span {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+header p span:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 153, 0, 0.1);
+    border-color: rgba(255, 153, 0, 0.3);
+    box-shadow: 0 8px 25px rgba(255, 153, 0, 0.2);
+}
+
+/* Hide all name spans by default, then show the desired one */
+header h1 span { 
+    display: none;
+}
+header h1 .full-name { 
+    display: inline;
+}
+
+/* For medium screens (max-width:1024px): hide full name and show short name */
+@media (max-width: 1024px) {
+    header h1 {
+        /* font-size: 2.5rem; */
+    }
+    header h1 .full-name {
+        display: none;
+    }
+    header h1 .short-name {
+        display: inline;
+    }
+}
+
+/* For small screens (max-width:768px): hide short name and show shortest name */
+@media (max-width: 768px) {
+
+    header p {
+        flex-direction: column; /* Stack items vertically */
+        gap: 0.2rem; /* Reduce spacing between stacked items */
+    }
+
+    header p span {
+        display: block; /* Stack each section */
+    }
+
+    /* Hide the '|' separators (assumed to be the 2nd and 4th spans) */
+    header p span:nth-child(2),
+    header p span:nth-child(4) {
+        display: none;
+    }
+
+    header h1 {
+        /* font-size: 2rem; */
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+    }
+    header h1 .short-name {
+        display: none;
+    }
+    header h1 .shortest-name {
+        display: inline;
+    }
+    .pipe {
+        display: none;
+    }
+}
+
+.industry-tape {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--industry-clr);
+    height: auto;
+    overflow: visible;
+    position: relative;
+    z-index: 2;
+    padding: 20px 40px;
+    margin: 20px 0;
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.05) 0%, 
+        rgba(255, 153, 0, 0.03) 50%, 
+        rgba(255, 255, 255, 0.05) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+body:has(#theme-toggle:checked) .industry-tape {
+    background: linear-gradient(135deg, 
+        rgba(0, 0, 0, 0.2) 0%, 
+        rgba(255, 204, 0, 0.05) 50%, 
+        rgba(0, 0, 0, 0.2) 100%);
+    border: 1px solid rgba(255, 204, 0, 0.2);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.animated-text {
+    display: flex; /* Use flexbox to align words horizontally */
+    flex-wrap: nowrap; /* Prevent wrapping for large screens */
+    justify-content: center;
+    gap: 1rem; /* Ensure consistent spacing between words */
+    text-align: center;
+}
+
+.animated-text span {
+    display: inline-block;
+    white-space: nowrap; /* Prevent words from breaking */
+    transform: none;
+    transition: none;
+}
+
+/* For small screens, simply stack the words without rotation */
+@media (max-width: 768px) {
+    .pipe {
+        display: none;
+    }
+    .industry-tape {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 0;
+        margin: 0 auto;
+        justify-content: center;
+        padding-top: 0;
+    }
+
+    /* keep flexbox layout */
+    .animated-text {
+        display: flex;
+        align-items: flex-start;
+        gap: 0;
+    }
+
+    /* FIXED WIDTH makes every box equal, so overlap is consistent */
+    .animated-text label {
+        width: 3rem;            /* expanded width to fit longest word */
+        text-align: center;
+        transform: rotate(-55deg);
+        transform-origin: top left;
+        margin: 0;
+    }
+
+    /* overlap successive boxes by a fixed amount */
+    .animated-text label + label {
+        margin-left: -4rem;   /* adjust overlap for new width */
+    }
+
+    .animated-text span {
+        transform: rotate(-45deg);
+        transform-origin: center left; /* hinge at bottom-left */
+        margin: 0;
+        padding-right: 0;
+    }
+
+    /* overlap successive words */
+    .animated-text span + span {
+        margin-left: -1.9rem; /* tune for overlap */
+    }
+
+    .animated-text span:last-child {
+        padding-right: 0; /* no extra space after last */
+    }
+
+    /* remove negative margin rule */
+    .animated-text span:not(:first-child) {
+        margin-left: 0;
+    }
+
+    .linkedin-icon {
+        display: block; /* Ensure it is displayed as a block element */
+        margin: 2rem auto 0; /* Add margin to position it below the text */
+        text-align: center; /* Center the LinkedIn icon */
+    }
+}
+
+/* Remove old override as variable handles colour */
+
+.section {
+    padding: 40px;
+    max-width: 800px;
+    margin: auto;
+    text-overflow: ellipsis;
+}
+
+.project, .experience {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+.project summary, .experience summary {
+    cursor: pointer;
+    outline: none;
+}
+
+/* Make tags smaller than the industry-tape (industry-tape is 0.8rem) */
+.tags span, .skills span, .mini-card .tag {
+    display: inline-block;
+    background-color: var(--tag-bg);
+    padding: 4px 8px;
+    margin: 4px;
+    border-radius: 5px;
+    font-size: 0.7rem;  /* reduced from 0.85rem */
+}
+
+.footer {
+    margin-top: auto;
+    position: relative;
+    background: linear-gradient(135deg, 
+        rgba(51, 51, 51, 0.95) 0%, 
+        rgba(68, 68, 68, 0.98) 50%, 
+        rgba(51, 51, 51, 0.95) 100%);
+    color: #f5f5f5;
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+    overflow: hidden;
+}
+
+body:has(#theme-toggle:checked) .footer {
+    background: linear-gradient(135deg, 
+        rgba(18, 18, 18, 0.95) 0%, 
+        rgba(30, 30, 30, 0.98) 50%, 
+        rgba(18, 18, 18, 0.95) 100%);
+    border-top: 1px solid rgba(255, 204, 0, 0.2);
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+    color: var(--text-clr);
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 80% 20%, rgba(255, 153, 0, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 20% 80%, rgba(255, 204, 0, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.linkedin-icon {
+    display: inline-block;
+    margin-top: 30px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    font-size: 2.2rem;
+    color: var(--text-clr);
+    text-decoration: none;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+body:has(#theme-toggle:checked) .linkedin-icon {
+    background: rgba(0, 0, 0, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.linkedin-icon:hover {
+    transform: translateY(-5px) scale(1.1);
+    background: linear-gradient(135deg, #0077b5, #00a0dc);
+    border-color: #0077b5;
+    color: white;
+    box-shadow: 0 8px 30px rgba(0, 119, 181, 0.4);
+}
+
+.svg-container {
+    width: 100%;
+    max-width: 200px;
+    margin: 5px auto; /* Reduce spacing above the SVG */
+    display: flex;
+    justify-content: center;
+    text-align: center; /* Ensure the SVG is centered inside the container */
+    position: relative; /* Allow absolute positioning for child elements */
+}
+  
+svg {
+    display: block; /* Ensure the SVG is treated as a block element */
+    margin: 0 auto; /* Center the SVG within the container */
+    width: 100%;
+    height: auto;
+    padding-top: 0;;
+}
+
+/* Softer drawn animation for SVG strokes */
+.svg-container line {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawLine 0.5s ease-in-out forwards;
+    stroke: var(--svg-stroke) !important;
+}
+
+/* Animate vertical lines (lines 1, 3) and left horizontal line (line 4) */
+.svg-container line:nth-child(1) { animation-delay: 0s; }
+.svg-container line:nth-child(2) { animation-delay: 0.05s; }
+.svg-container line:nth-child(3) { animation-delay: 0.1s; }
+.svg-container line:nth-child(4) { animation-delay: 0.15s; }
+
+/* Animate right side (lines 5 and 6) after left side and container */
+.svg-container line:nth-child(5) { animation-delay: 0.25s; }
+.svg-container line:nth-child(6) { animation-delay: 0.3s; }
+.svg-container line:nth-child(7) { animation-delay: 0.35s; }
+.svg-container line:nth-child(8) { animation-delay: 0.4s; }
+@keyframes drawLine {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Mini card styles */
+.mini-card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    position: absolute;
+    z-index: 10;
+    padding: 5px 10px;
+    opacity: 0;
+}
+mini-card a {
+    text-decoration: none;
+    color: inherit;
+    font-size: 0.9rem;
+}
+.mini-card .tag {
+    display: inline-block;
+    background-color: var(--tag-bg);
+    padding: 4px 8px;
+    margin: 4px;
+    border-radius: 7px;
+    font-size: 0.85rem;
+}
+
+/* Mini card tag hidden by default, with folding animation on hover */
+.mini-card a .tag {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+    transition: transform 0.1s ease, opacity 0.1s ease;
+    font-size: 0.7rem;  /* increased from 0.5rem for tag text */
+}
+
+.mini-card a:hover .tag {
+    transform: scaleY(1);
+    opacity: 1;
+}
+
+.mini-card a .tag {
+    display: block;
+    margin-top: 4px; /* adjust spacing as needed */
+}
+
+.mini-card .tag::before,
+.mini-card .tag::after {
+    font-size: 0.7rem;  /* align bracket sizes with tag text */
+}
+
+/* Define fadeIn keyframes for the mini-cards */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* Position for the Contract/Consult mini card under the right svg line */
+.mini-card.contract {
+    top: 170px;
+    right: 0;
+    transform: translateX(37%);
+    animation: fadeIn 0.5s ease forwards;
+    animation-delay: 0.45s;
+}
+
+/* Position for the Employ/Hire mini card under the left svg line */
+.mini-card.employ {
+    top: 80px;
+    left: 0;
+    transform: translateX(-37%);
+    animation: fadeIn 0.5s ease forwards;
+    animation-delay: 0.2s;
+}
+
+/* Default behavior for all divs to be horizontally centered */
+div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Specific styling for the contact icon */
+.contact-icon {
+    font-size: 2rem;
+    margin: 0; /* Reduce spacing below the envelope icon */
+    padding: 0;
+    text-align: center;
+}
+
+/* Remove existing a:hover gradient rule and add underline animation */
+a {
+    position: relative;
+    background: none;
+    color: inherit;
+    text-decoration: none;
+}
+
+a::after {
+    display: none;
+}
+
+a:hover {
+    color: inherit;
+}
+
+.logo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 20px;
+    z-index: 900;
+}
+
+.menu {
+    position: fixed;
+    top: 30px;
+    left: 0;
+    padding: 20px;
+    z-index: 1000;
+}
+
+/* Secret share-code form styling */
+.sharecode-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.sharecode-form input[type="password"] {
+    padding: 10px 15px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 250px;
+    background-color: #fff;
+    transition: border-color 0.3s ease;
+}
+
+.sharecode-form input[type="password"]:focus {
+    border-color: #ff9900;
+    outline: none;
+}
+
+.sharecode-form input::placeholder {
+    color: #aaa;
+    font-style: italic;
+}
+
+.sharecode-form button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #ff9900;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.sharecode-form button:hover {
+    background-color: #e68a00;
+}
+
+/* Style for the icon button */
+.icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #333; /* Match the dark text color */
+    transition: color 0.3s ease;
+}
+
+.icon-button:hover {
+    color: #ff9900; /* Change to orange on hover */
+}
+
+.icon-button i {
+    transition: transform 0.3s ease;
+}
+
+.icon-button:hover i {
+    transform: rotate(20deg); /* Add a slight rotation effect */
+}
+
+#hidden-input {
+    display: none;
+    margin-top: 10px;
+    font-size: 1.2rem;
+    text-align: center;
+    border: none;
+    border-bottom: 2px solid #333;
+    outline: none;
+    width: 200px;
+    background: transparent;
+    color: #333;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+}
+
+#hidden-input:focus {
+    border-bottom: 2px solid #ff9900;
+}
+
+h1 {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+h1.clicked {
+    transform: translateY(10px);
+}
+
+/* Hide the checkbox */
+.toggle-checkbox {
+    display: none;
+}
+
+/* Style the label to make the header clickable */
+.toggle-label {
+    cursor: pointer;
+}
+
+/* Show the text input when the checkbox is checked */
+.toggle-checkbox:checked ~ #hidden-input {
+    display: block;
+}
+
+/* Hide the fold-down span by default */
+#fold-down {
+    display: none;
+    margin-top: 10px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+/* Show the fold-down span when the checkbox is checked */
+.toggle-checkbox:checked ~ #fold-down {
+    display: block;
+}
+
+/* Style the secure input to prevent horizontal scrolling and adjust width dynamically */
+#secure-input {
+    font-family: 'Courier New', Courier, monospace; /* Typewriter/Coding font */
+    font-size: 1.2rem;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+    width: calc(15ch + 30px); /* Width based on 15 characters plus padding */
+    background: transparent;
+    color: #333;
+    letter-spacing: 2px; /* Add spacing between letters */
+    transition: border-color 0.3s ease;
+    overflow: hidden; /* Prevent horizontal scrolling */
+    white-space: nowrap; /* Prevent text wrapping */
+}
+
+#secure-input:focus {
+    border-color: #ff9900;
+}
+
+#secure-input::placeholder {
+    font-family: 'Courier New', Courier, monospace; /* Match placeholder font */
+    color: #aaa;
+    font-style: italic;
+}
+
+/* Style the button */
+#fold-down .icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #333;
+    margin-left: 10px;
+    transition: color 0.3s ease;
+}
+
+#fold-down .icon-button:hover {
+    color: #ff9900;
+}
+
+::selection{
+    background: #ffcc00; /* Highlight color */
+    color: #333; 
+}
+
+/* Discipline link styles */
+.discipline-link {
+    --line-length: 50%; /* Adjust this value to control underline length */
+    --fg: var(--text-clr); /* store initial text colour */
+    --bg: transparent; /* initial background */
+    display: inline-block; /* Allow padding on all sides */
+    padding: 2px 6px; /* Expand clickable/background area */
+    position: relative;
+    text-decoration: none; /* Remove default underline */
+    color: inherit; /* Inherit text color */
+    cursor: pointer;
+    background: var(--bg);
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+/* Persistent toggle colour swap */
+.discipline-link.active {
+    background-color: var(--text-clr);
+    color: var(--bg-clr);
+}
+
+/* Optional click animation */
+.discipline-link:active {
+    filter: brightness(0.9);
+}
+
+.double-line-centre::after {
+    display: block; /* Ensure the pseudo-element is rendered */
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -2px; /* Distance below text */
+    width: 0%; /* Start with no width */
+    height: 0; /* Height handled by border */
+    border-bottom: 1px solid currentColor; /* Thin underline */
+    transform: translateX(-50%); /* Keep centred */
+    transition: width 0.3s ease; /* Animate width only */
+}
+
+.double-line-centre:hover::after {
+    width: var(--line-length); /* Grow to desired length */
+}
+
+/* Top line animation */
+.double-line-centre::before {
+    display: block;
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -2px; /* Distance above text */
+    width: 0%;
+    height: 0;
+    border-top: 1px solid currentColor; /* Thin line */
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.double-line-centre:hover::before {
+    width: var(--line-length);
+}
+
+/* Variant: top line from right, bottom line from left */
+.top-right-bott-left {
+    --line-length: 50%;
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.top-right-bott-left::before {
+    display: block;
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -2px;
+    width: 0%;
+    height: 0;
+    border-top: 1px solid currentColor;
+    transition: width 0.3s ease;
+}
+
+.top-right-bott-left:hover::before {
+    width: var(--line-length);
+}
+
+.top-right-bott-left::after {
+    display: block;
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0%;
+    height: 0;
+    border-bottom: 1px solid currentColor;
+    transition: width 0.3s ease;
+}
+
+.top-right-bott-left:hover::after {
+    width: var(--line-length);
+}
+
+/* Variant: top line from left, bottom line from right */
+.top-left-bott-right {
+    --line-length: 50%;
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.top-left-bott-right::before {
+    display: block;
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -2px;
+    width: 0%;
+    height: 0;
+    border-top: 1px solid currentColor;
+    transition: width 0.3s ease;
+}
+
+.top-left-bott-right:hover::before {
+    width: var(--line-length);
+}
+
+.top-left-bott-right::after {
+    display: block;
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -2px;
+    width: 0%;
+    height: 0;
+    border-bottom: 1px solid currentColor;
+    transition: width 0.3s ease;
+}
+
+.top-left-bott-right:hover::after {
+    width: var(--line-length);
+}
+
+/* Override: on small screens, force centre-out animation for all discipline links */
+@media (max-width: 768px) {
+    .discipline-link::before,
+    .discipline-link::after {
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%);
+        width: 0%;
+    }
+
+    .discipline-link:hover::before,
+    .discipline-link:hover::after {
+        width: var(--line-length);
+    }
+}
+
+/* Persist toggle using adjacent checkbox */
+.discipline-toggle:checked + .discipline-link {
+    background-color: var(--text-clr);
+    color: var(--bg-clr);
+}
+
+/* Remove default cursor from hidden inputs */
+.discipline-toggle {
+    display: none;
+}
+
+/* Industry link toggle styles */
+.industry-link {
+    cursor: pointer;
+    display: inline-block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--industry-clr);
+    user-select: none;
+    padding: 2px 4px; /* constant padding to avoid size shift */
+    font-weight: normal; /* revert to regular weight */
+}
+
+/* Faux-bold on hover */
+.industry-link:hover {
+    text-shadow: -0.4px 0 currentColor, 0 0.4px currentColor,
+                0.4px 0 currentColor, 0 -0.4px currentColor;
+}
+
+/* Toggled (active) state is thin **unless** also hovered */
+.industry-toggle:checked + .industry-link {
+    text-shadow: none;
+}
+
+.industry-toggle:checked + .industry-link:hover {
+    text-shadow: -0.4px 0 currentColor, 0 0.4px currentColor,
+                0.4px 0 currentColor, 0 -0.4px currentColor;
+}
+
+/* Bold (faux) on small-screen hover */
+@media (max-width: 768px) {
+    .industry-link:hover {
+        text-shadow: -0.4px 0 currentColor, 0 0.4px currentColor,
+                    0.4px 0 currentColor, 0 -0.4px currentColor;
+    }
+
+    .industry-toggle:checked + .industry-link {
+        text-shadow: none;
+    }
+
+    .industry-toggle:checked + .industry-link:hover {
+        text-shadow: -0.4px 0 currentColor, 0 0.4px currentColor,
+                    0.4px 0 currentColor, 0 -0.4px currentColor;
+    }
+}
+
+/* Default (large screen) horizontal layout includes labels */
+.animated-text label {
+    display: inline-block;
+    white-space: nowrap;
+    margin: 0 0.25rem; /* reduced gap */
+}
+
+/* Small screen overrides */
+@media (max-width: 768px) {
+    .animated-text label {
+        transform: rotate(-45deg);
+        transform-origin: center right; /* hinge at right side */
+        margin: 0;
+    }
+    .animated-text label + label {
+        margin-left: -2.2rem; /* more overlap to reduce gap */
+    }
+}
+
+/* Existing rules that referenced span also apply to label */
+.animated-text span, .animated-text label {
+    display: inline-block;
+}
+
+/* ---------------------------
+   Industry ticker (rotated / small-screen) interactions
+   Replace background-swap with bold text + vertical underline
+--------------------------- */
+@media (max-width: 768px) {
+    .industry-link {
+        position: relative;
+    }
+
+    /* vertical line – flush left side */
+    .industry-link::after {
+        content: '';
+        position: absolute;
+        left: 0;                        /* stick to left-most edge */
+        top: 0;
+        height: 0;
+        border-left: 1px solid currentColor;
+        transition: height 0.3s ease;
+    }
+
+    /* horizontal underline */
+    .industry-link::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -2px;                  /* small offset below text */
+        width: 0;
+        border-bottom: 1px solid currentColor;
+        transition: width 0.3s ease;
+    }
+
+    /* active state (hover or checkbox) */
+    .industry-link:hover,
+    .industry-toggle:checked + .industry-link {
+        background-color: transparent;
+        color: var(--industry-clr);
+    }
+
+    .industry-link:hover::after,
+    .industry-toggle:checked + .industry-link::after {
+        height: 100%;                   /* draw vertical line */
+    }
+
+    .industry-link:hover::before,
+    .industry-toggle:checked + .industry-link::before {
+        width: 100%;                    /* draw horizontal underline */
+    }
+
+    /* ================================================
+       Industry-specific faint gradient backgrounds
+       (hover & active states) – small-screen mode
+    ================================================ */
+    /* Healthcare – YInMn Blue */
+    #ind-health + label:hover,
+    #ind-health:checked + label {
+        color: #4A7CB2; /* brighter for dark mode contrast */
+        background-image: none;
+    }
+
+    /* Surgery – Moonstone */
+    #ind-surg + label:hover,
+    #ind-surg:checked + label {
+        color: #4DA1A9;
+        background-image: none;
+    }
+
+    /* Metrology – Orange Peel */
+    #ind-metro + label:hover,
+    #ind-metro:checked + label {
+        color: #FFA630;
+        background-image: none;
+    }
+
+    /* Agriculture – Tea Green */
+    #ind-agri + label:hover,
+    #ind-agri:checked + label {
+        color: #8FBA61; /* deeper tea green for light mode visibility */
+        background-image: none;
+    }
+
+    /* AR/VR – Tyrian Purple */
+    #ind-xr + label:hover,
+    #ind-xr:checked + label {
+        color: #B04477; /* lighter purple for dark mode contrast */
+        background-image: none;
+    }
+}
+
+/* -------------------------------------------
+   Industry link colour swaps (large screens)
+   ------------------------------------------- */
+#ind-health + .industry-link:hover,
+#ind-health:checked + .industry-link {
+    color: #4A7CB2; /* Healthcare */
+    background-color: transparent;
+}
+
+#ind-surg + .industry-link:hover,
+#ind-surg:checked + .industry-link {
+    color: #4DA1A9; /* Surgery */
+    background-color: transparent;
+}
+
+#ind-metro + .industry-link:hover,
+#ind-metro:checked + .industry-link {
+    color: #FFA630; /* Metrology */
+    background-color: transparent;
+}
+
+#ind-agri + .industry-link:hover,
+#ind-agri:checked + .industry-link {
+    color: #8FBA61; /* Agriculture */
+    background-color: transparent;
+}
+
+#ind-xr + .industry-link:hover,
+#ind-xr:checked + .industry-link {
+    color: #B04477; /* AR / VR */
+    background-color: transparent;
+}
+
+/* -------------------------------------------
+   Industry link line-draw effect (large screens)
+   ------------------------------------------- */
+@media (min-width: 769px) {
+    .industry-link {
+        position: relative;
+    }
+
+    /* top line element */
+    .industry-link::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-top: 1px solid currentColor;
+        transition: width 0.2s ease 0.2s; /* retract after vertical lines */
+    }
+
+    /* wrapper for vertical borders */
+    .industry-link::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 0;
+        border-left: 1px solid currentColor;
+        border-right: 1px solid currentColor;
+        box-sizing: border-box;
+        transition: height 0.2s ease 0s; /* retract first */
+    }
+
+    /* Hover / active state — play top first, then verticals */
+    .industry-link:hover::before,
+    .industry-toggle:checked + .industry-link::before {
+        width: 100%;
+        transition: width 0.2s ease 0s; /* draw immediately */
+    }
+
+    .industry-link:hover::after,
+    .industry-toggle:checked + .industry-link::after {
+        height: 100%;
+        transition: height 0.2s ease 0.2s; /* draw after top line */
+    }
+}
+
+/* Icon swap for theme toggle */
+.theme-toggle-label .fa-sun { display: none; }
+
+body:has(#theme-toggle:checked) .theme-toggle-label .fa-moon { display: none; }
+body:has(#theme-toggle:checked) .theme-toggle-label .fa-sun  { display: inline-block; }
+
+/* -------------------------------------------
+   Override hover colour when NOT selected
+   Ensures immediate visual reset on untoggle
+------------------------------------------- */
+#ind-health:not(:checked) + .industry-link:hover,
+#ind-surg:not(:checked) + .industry-link:hover,
+#ind-metro:not(:checked) + .industry-link:hover,
+#ind-agri:not(:checked) + .industry-link:hover,
+#ind-xr:not(:checked) + .industry-link:hover {
+    color: var(--industry-clr); /* revert to default */
+    background-color: transparent;
+}
+
+@media (max-width: 768px) {
+    #ind-health:not(:checked) + label:hover,
+    #ind-surg:not(:checked) + label:hover,
+    #ind-metro:not(:checked) + label:hover,
+    #ind-agri:not(:checked) + label:hover,
+    #ind-xr:not(:checked) + label:hover {
+        color: var(--industry-clr);
+        background-image: none;
+    }
+}
+
+/* Portfolio Section Styles */
+#portfolio-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+#portfolio-section h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--accent-clr), #ffcc00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 2.5rem;
+    margin-top: 3rem;
+    padding: 0 1rem;
+}
+
+.portfolio-card {
+    background: var(--bg-clr);
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    backdrop-filter: blur(10px);
+}
+
+body:has(#theme-toggle:checked) .portfolio-card {
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(18, 18, 18, 0.8);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.portfolio-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    border-color: var(--accent-clr);
+}
+
+body:has(#theme-toggle:checked) .portfolio-card:hover {
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.portfolio-card.nda-gated {
+    position: relative;
+    overflow: hidden;
+}
+
+.portfolio-card.nda-gated::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 40px 40px 0;
+    border-color: transparent #ff9900 transparent transparent;
+    z-index: 3;
+}
+
+.portfolio-card.nda-gated::after {
+    content: '🔒';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 4;
+    font-size: 0.8rem;
+}
+
+.card-thumbnail {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.card-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.portfolio-card:hover .card-thumbnail img {
+    transform: scale(1.1);
+    filter: brightness(1.1);
+}
+
+.nda-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, rgba(255, 153, 0, 0.95), rgba(255, 204, 0, 0.95));
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    z-index: 2;
+    box-shadow: 0 4px 15px rgba(255, 153, 0, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.blur-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    backdrop-filter: blur(12px) saturate(0.8);
+    background: rgba(255,255,255,0.2);
+    z-index: 1;
+    pointer-events: none;
+}
+
+body:has(#theme-toggle:checked) .blur-overlay {
+    background: rgba(0,0,0,0.4);
+}
+
+.card-content {
+    padding: 2rem;
+    position: relative;
+    z-index: 0;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    color: var(--text-clr);
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-brief {
+    color: var(--text-clr);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    opacity: 0.85;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex-grow: 1;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.card-date {
+    color: var(--accent-clr);
+    font-weight: 600;
+    font-size: 0.9rem;
+    background: rgba(255, 153, 0, 0.1);
+    padding: 4px 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 153, 0, 0.3);
+}
+
+.card-affiliates {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.affiliate-logo {
+    background: linear-gradient(135deg, var(--accent-clr), #ffcc00);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    box-shadow: 0 2px 8px rgba(255, 153, 0, 0.3);
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-tags .tag {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.discipline-tag {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--text-clr);
+}
+
+.discipline-tag:hover {
+    background: var(--text-clr);
+    color: var(--bg-clr);
+    transform: translateY(-2px);
+}
+
+.industry-tag {
+    background: rgba(255, 153, 0, 0.1);
+    border: 1px solid rgba(255, 153, 0, 0.4);
+    color: var(--accent-clr);
+}
+
+.industry-tag:hover {
+    background: var(--accent-clr);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 153, 0, 0.4);
+}
+
+.card-links {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-top: auto;
+}
+
+.card-link {
+    font-size: 0.85rem;
+    color: var(--accent-clr);
+    text-decoration: none;
+    padding: 8px 14px;
+    border: 2px solid transparent;
+    border-radius: 20px;
+    background: rgba(255, 153, 0, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+}
+
+.card-link:hover {
+    background: var(--accent-clr);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 153, 0, 0.4);
+}
+
+/* Filter Info */
+.filter-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 2rem 0;
+    padding: 1rem 1.5rem;
+    background: rgba(255, 153, 0, 0.05);
+    border: 1px solid rgba(255, 153, 0, 0.2);
+    border-radius: 12px;
+    font-size: 1rem;
+    color: var(--text-clr);
+    backdrop-filter: blur(10px);
+}
+
+body:has(#theme-toggle:checked) .filter-info {
+    background: rgba(255, 204, 0, 0.1);
+    border: 1px solid rgba(255, 204, 0, 0.3);
+}
+
+.filter-count {
+    font-weight: 600;
+    color: var(--accent-clr);
+}
+
+.clear-filters {
+    background: linear-gradient(135deg, var(--accent-clr), #ffcc00);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 10px rgba(255, 153, 0, 0.3);
+}
+
+.clear-filters:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 153, 0, 0.4);
+}
+
+.no-results, .loading {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-clr);
+    opacity: 0.6;
+    font-style: italic;
+}
+
+/* Entry Modal */
+.entry-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+.modal-content {
+    background: var(--bg-clr);
+    border-radius: 12px;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-clr);
+    z-index: 1001;
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+.modal-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.modal-brief {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    color: var(--text-clr);
+}
+
+.modal-meta {
+    background: var(--tag-bg);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+/* Notifications */
+.notification {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    color: white;
+    font-weight: 500;
+    z-index: 2000;
+    animation: slideIn 0.3s ease;
+}
+
+.notification.success {
+    background: #4CAF50;
+}
+
+.notification.error {
+    background: #f44336;
+}
+
+.notification.info {
+    background: var(--accent-clr);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .card-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .entry-modal {
+        padding: 1rem;
+    }
+    
+    .modal-content {
+        max-height: 90vh;
+    }
+    
+    .modal-body {
+        padding: 1rem;
+    }
+    
+    .notification {
+        left: 1rem;
+        right: 1rem;
+        top: 1rem;
+    }
+}
